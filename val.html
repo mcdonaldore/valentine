@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 22px;
+      padding: 25px 20px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e63946;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 130px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.1rem;
+    }
+
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .love {
+      font-size: 1.4rem;
+      color: #e63946;
+      margin-top: 15px;
+      font-weight: 700;
+    }
+
+    .poem {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <img src="praise.jpg" class="photo" alt="Praise">
+
+  <h1>Hey Praise ❤️</h1>
+
+  <p>
+    Every smile of yours softens my world.<br>
+    Every moment with you feels like home.
+  </p>
+
+  <p><strong>Will you be my Valentine?</strong> 💌</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<div class="container hidden" id="final">
+  <h1>I LOVE YOU ❤️</h1>
+  <div class="love">Forever & Always</div>
+  <div class="poem">
+    Roses are red,<br>
+    Violets are blue,<br>
+    Every heartbeat I have<br>
+    Finds its rhythm in you.
+    <br><br>
+    Today and always,<br>
+    I choose you. 💕
+  </div>
+</div>
+
+<script>
+  emailjs.init("5D-83GDXQUATKhmEb");
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const main = document.getElementById("main");
+  const final = document.getElementById("final");
+
+  let yesSize = 1.1;
+
+  function moveNoButton() {
+    const box = document.querySelector(".buttons");
+    const x = Math.random() * (box.clientWidth - noBtn.offsetWidth);
+    const y = Math.random() * (box.clientHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 0.15;
+    yesBtn.style.fontSize = yesSize + "rem";
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    main.classList.add("hidden");
+    final.classList.remove("hidden");
+
+    emailjs.send(
+      "service_7ee204s",
+      "template_g4ocuok",
+      { message: "Praise said YES to being your Valentine ❤️" }
+    );
+  });
+
+  // 📱 Fullscreen on first tap (mobile-safe)
+  document.body.addEventListener("click", () => {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }, { once: true });
+</script>
+
+</body>
+</html>
+
